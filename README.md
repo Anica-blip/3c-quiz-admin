@@ -1,27 +1,30 @@
-# 3c-quiz-admin
+# 🧩 3C Quiz Admin
 
 > ⚖️ This repository is protected under a binding [Legal Disclaimer](./LEGAL_DISCLAIMER.md) that governs all use, cloning, and forking from the date of inception. Please read before use.
 
-This project is part of the 3C Thread To Success™ ecosystem — a growing digital platform that combines creativity, structure, and real-world application.
+> **Visual Admin/Editor App for [3c-quiz](https://github.com/Anica-blip/3c-quiz)** — Dark Purple Edition, v3.2.0.
+> Design your quizzes using a drag-and-drop WYSIWYG interface: position, style, and preview text blocks directly on your background images for each page.
 
-The 3C Thread To Success™ brand, including its name, structure, characters (Aurion 3C Mascot), and overall system design, remains the intellectual property of the creator and is not included in this license.
+---
 
+**⚠️ Intellectual Property Notice**
+This repository is open source under the MIT License — the code skeleton is free to clone and adapt.
+The 3C Thread To Success™ brand, including its name, structure, characters (Caelum, Aurion, Jan, Casey, Anica), persona system (Falcon, Panther, Wolf, Lion), philosophy, and overall ecosystem identity remains the intellectual property of the creator and is **not** included in this license.
 Commercial use of the brand or replication of the ecosystem identity is not permitted without permission.
 
 ---
 
-**Visual Admin/Editor App for 3c-quiz**  
-_Dark Purple Edition — v3.2.0_
+## 🎭 The 3C Ecosystem
 
-This app lets you visually create, edit, and manage quiz content for the [3c-quiz](https://github.com/Anica-blip/3c-quiz) platform.  
-Design your quizzes using a drag-and-drop WYSIWYG interface: position, style, and preview text blocks directly on your background images for each page.
+This project is part of a larger system built around five core identities:
 
----
+**Aurion** → Engagement & Experience — 3C Mascot, community voice, diamond-energy guide
+**Caelum** → Structure & Direction — Chief Advisor, PR Manager, Brand Integrity Officer
+**Jan** → Clarity & Support — Writing Director, Lifeline Mentor & Anchor
+**Casey** → Story & Play — Creative Director, Lifeline Playmaker & Ace Maven
+**Anica (Founder)** → Authority & Vision — Systems Strategist, Project Architect, the Chef
 
-## Credits
-
-**Originally architected by GitHub Copilot.**  
-Refined to professional standards by **Claude Sonnet 4.6 (Anthropic)** in collaboration with **Chef Anica / 3C Thread To Success™**.
+Together, they create a balanced environment for growth, learning, and progression.
 
 ---
 
@@ -112,22 +115,26 @@ MIT
 - [3c-quiz (main quiz app)](https://github.com/Anica-blip/3c-quiz)
 - [3C Thread To Success™](https://github.com/Anica-blip)
 
+---
+
 ## 🎨 Credits
 
-*Designed and Built with ❤️ by Claude (Anthropic) × Chef Anica · 3C Thread To Success™ Cooking Lab*
+*Designed and Built with ❤️ by Claude (Anthropic) × Chef Anica · 3C Thread To Success™ Cooking Lab* 🧪👨‍🍳
+
+*"Think Smarter, Not Harder — Zero Shortcuts"*
 
 ---
 
 ## 👤 Creator
 
-Anica-blip (“Chef”)
+**Anica-blip ("Chef")**
 Founder of 3C Thread To Success™ ("Cooking Lab")
 Independent Creator | Community Builder
 
 ---
 
-🧠 Philosophy
+## 🧠 Philosophy
 
-“Think it. Do it. Own it.”
+*"Think it. Do it. Own it."*
 
-This project was built from vision, persistence, and a commitment to creating meaningful and structured experiences — even with minimal resources.
+This project was built from vision, persistence, and a commitment to creating meaningful and structured experiences — even with minimal resources. The Quiz Admin exists so that anyone can shape a quiz page by eye, with no code.
