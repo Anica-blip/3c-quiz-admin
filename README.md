@@ -2,8 +2,7 @@
 
 > ⚖️ This repository is protected under a binding [Legal Disclaimer](./LEGAL_DISCLAIMER.md) that governs all use, cloning, and forking from the date of inception. Please read before use.
 
-> **Visual Admin/Editor App for [3c-quiz](https://github.com/Anica-blip/3c-quiz)** — Dark Purple Edition, v3.2.0.
-> Design your quizzes using a drag-and-drop WYSIWYG interface: position, style, and preview text blocks directly on your background images for each page.
+> The owner-only editor that makes the quizzes for [3c-quiz](https://github.com/Anica-blip/3c-quiz), the public quiz player. Live at https://anica-blip.github.io/3c-quiz-admin/ (sign-in required).
 
 ---
 
@@ -28,92 +27,43 @@ Together, they create a balanced environment for growth, learning, and progressi
 
 ---
 
-## Features
+## 🧩 What Is 3C Quiz Admin?
 
-- **Dark Purple UI** — full dark mode with purple accent theme
-- **Mobile-first canvas** with fixed aspect ratio, matching the quiz app
-- **Live preview** of each quiz page with the real background image
-- **Drag, resize, and style text blocks** for titles, questions, answers, and results
-- **Font size and color controls** for each text block
-- **Slide-out Block Settings drawer** — opens on first block click, stays silent after close; reopen manually via ⚙ Block Settings button
-- **Add, edit, or delete quizzes** with automatic quiz ID assignment (e.g., quiz.01, quiz.02)
-- **Export/import quiz data as JSON** for use in the quiz app
-- **Quiz Archive table** — view, edit, copy URL, and open all saved quizzes
-- **Supabase + Cloudflare R2** integration — quiz JSON stored in R2, index in Supabase
-- **Supports up to 8 questions and 4 answers per quiz**
+A visual editor for the 3C quizzes. The owner designs each quiz page by eye: text blocks are dragged, resized and styled on top of the real background picture, then the quiz is saved. Visitors never see this app. They open a quiz link and play it in the 3C Quiz player.
 
----
+Inside:
 
-## Getting Started
+- **Visual editor** — a phone-shaped canvas with the real background image for each page (cover, intro, up to 8 questions with 3 or 4 answers, pre-result, results A to D, thank-you). Drag, resize and style text blocks; a settings drawer fine-tunes position, size, colour and alignment.
+- **Quiz archive** — a table of every saved quiz with Edit, Copy link and Open. New quizzes get the next free number (`quiz.01`, `quiz.02` and so on).
+- **Save** — writes the quiz file to Cloudflare R2 through the quiz Worker and updates the quiz index in Supabase. Export and import as JSON are also there.
+- **Share page** (`landing.html`) — the public page a quiz link opens; it sends the visitor on to the player.
 
-1. **Clone this repository**
-   ```
-   git clone https://github.com/Anica-blip/3c-quiz-admin.git
-   ```
+## ⚙️ How It Is Built
 
-2. **Open `index.html` in your browser**  
-   No build step required. All files are static.
+| Part | What |
+|---|---|
+| Front end | Plain HTML, CSS and JavaScript, no build step. Fonts are self-hosted (`fonts.css`) |
+| Database | Supabase project Aurion 3C Mascot: the quiz index (`quizzes`) and the sign-in |
+| Files | Cloudflare R2 bucket `3c-library-files`, folder `Quizzes/` (one JSON file per quiz) |
+| Worker | `3c-quiz` — public read of a quiz, owner-only save (deployed by hand in the Cloudflare Dashboard; a record copy is in `worker/`) |
+| Hosting | GitHub Pages |
+| Admin access | GitHub sign-in through Supabase, owner only |
 
-3. **Add your images**  
-   Place your background images in the `static/` folder. Use the same filenames as in your quiz app (`1.png`, `2.png`, etc).
+Names only here. Every address, table, policy and step is in [SETUP.md](SETUP.md).
 
-4. **Start editing!**
-   - Create new quizzes or edit existing ones from the Quiz Archive
-   - Drag and style your text blocks on the canvas
-   - Use ⚙ Block Settings to fine-tune position, size, color, and alignment
-   - Save/export your quiz data for the main app
+## 🔐 Security and Privacy
 
----
+- **Who can edit:** only the owner. The editor page is behind a guard: after GitHub sign-in it asks the database whether the account is the owner, and anyone else is signed out.
+- **Who can read:** anyone can play a quiz and read the quiz index. Nothing about the people who play is collected or stored.
+- **Who can write:** only the owner. The Worker checks the owner before it saves a quiz, and the database allows writes to the owner only.
+- **No secrets** are kept in this repository. Only the public Supabase address and public key appear in the code, which is allowed by design.
 
-## Layout
+## 📖 Documentation
 
-```
-┌─────────────────────────────────────────────────────┐
-│  TOPBAR  — Title · Credits · Save Quiz · Export · Import │
-├─────────────────────────────────────────────────────┤
-│  SUBBAR  — New Quiz · Quiz ID · Title · Page Nav · BG │
-├────────────┬────────────────────────┬───────────────┤
-│  PAGES     │      CANVAS            │  ADD BLOCK    │
-│  sidebar   │   (360 × 640 preview)  │  panel        │
-│  (left)    │                        │  (right)      │
-└────────────┴────────────────────────┴───────────────┘
-│  QUIZ ARCHIVE — full table of saved quizzes          │
-└──────────────────────────────────────────────────────┘
-         [Block Settings drawer slides in from right]
-```
-
----
-
-## Project Structure
-
-```
-index.html       — main app entry point (clean, no inline bloat)
-admin.app.js     — full editor logic (quiz CRUD, canvas, Supabase, R2)
-admin.css        — dark purple theme, layout, drawer, archive styles
-static/          — background images used for quiz pages
-```
-
----
-
-## Tech Stack
-
-- Vanilla JS + CSS (no framework, no build step)
-- [Supabase](https://supabase.com) — quiz index storage
-- [Cloudflare R2](https://developers.cloudflare.com/r2/) via Worker — quiz JSON storage
-- Google Fonts — Outfit + Open Sans
-
----
-
-## License
-
-MIT
-
----
-
-## See Also
-
-- [3c-quiz (main quiz app)](https://github.com/Anica-blip/3c-quiz)
-- [3C Thread To Success™](https://github.com/Anica-blip)
+- [SETUP.md](SETUP.md) — every connection and step to run, change or move this app
+- [`worker/`](worker/) — record copy of the `3c-quiz` Worker and its settings
+- [`supabase/migrations/`](supabase/migrations/) — the database changes made for this app, each with a rollback
+- [LEGAL_DISCLAIMER.md](LEGAL_DISCLAIMER.md)
 
 ---
 

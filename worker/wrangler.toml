@@ -1,0 +1,17 @@
+# Repo path: worker/wrangler.toml
+# A RECORD of how the Worker "3c-quiz" is set up. The Worker is deployed by Dashboard paste
+# (Cloudflare Dashboard shows "Manually deployed" / Dashboard), so the Dashboard does not read this file.
+# Checked in the Dashboard on 23.12.2026 (Chef's screenshots): no variables or secrets,
+# R2 binding QUIZ_BUCKET -> bucket 3c-library-files, Observability off (Workers Logs and Workers Traces disabled),
+# compatibility flags none, placement Default, cache Disabled.
+name = "3c-quiz"
+main = "3c-quiz-worker.js"
+# compatibility_date: read from the Dashboard (Worker > Settings > Runtime) on 23.12.2026: 2026-03-12. Compatibility flags: none. Placement: Default.
+compatibility_date = "2026-03-12"
+
+[[r2_buckets]]
+binding = "QUIZ_BUCKET"
+bucket_name = "3c-library-files"
+
+[observability]
+enabled = false
